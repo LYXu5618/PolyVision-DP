@@ -1,0 +1,3 @@
+@echo off
+cd /d "%~dp0"
+powershell -Command "Start-Process powershell -Verb RunAs -ArgumentList '-NoExit', '-Command', \"Set-Location -LiteralPath '%~dp0'; Set-ExecutionPolicy -ExecutionPolicy RemoteSigned -Scope CurrentUser -Force; Write-Host 'Step 1: Installing Dependencies...'; npm install --ELECTRON_MIRROR=https://npmmirror.com/mirrors/electron/ --ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/; Write-Host 'Step 2: Building Application...'; npm run electron:build --ELECTRON_BUILDER_BINARIES_MIRROR=https://npmmirror.com/mirrors/electron-builder-binaries/; Write-Host 'Done!';\""

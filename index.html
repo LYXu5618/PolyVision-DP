@@ -1,0 +1,99 @@
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf--8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PolyVision-DP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      body {
+        background-color: #f3f4f6; /* gray-100 */
+        font-family: 'Inter', system-ui, -apple-system, sans-serif;
+        overflow: hidden; /* Ensure full screen without scrollbars */
+      }
+      /* Custom scrollbar for charts if needed */
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;
+        scrollbar-width: none;
+      }
+      
+      /* Hide default number input spin buttons */
+      input[type=number]::-webkit-inner-spin-button, 
+      input[type=number]::-webkit-outer-spin-button { 
+        -webkit-appearance: none; 
+        margin: 0; 
+      }
+      input[type=number] {
+        -moz-appearance: textfield;
+      }
+
+      /* Rolling Ink Animation Styles */
+      @keyframes wave {
+        0% { transform: translateX(0) translateZ(0) scaleY(1); }
+        50% { transform: translateX(-25%) translateZ(0) scaleY(0.55); }
+        100% { transform: translateX(-50%) translateZ(0) scaleY(1); }
+      }
+
+      .wave-container {
+        position: absolute;
+        left: 0;
+        right: 0;
+        top: 0;
+        bottom: 0;
+        z-index: 0;
+        overflow: hidden;
+        border-radius: 0.65rem; /* slightly smaller than card to prevent bleed */
+      }
+
+      .wave {
+        background: #8b5cf6; /* Violet-500 */
+        border-radius: 1000%;
+        position: absolute;
+        width: 200%;
+        height: 200%;
+        left: -50%;
+        top: 0;
+        animation-name: wave;
+        animation-iteration-count: infinite;
+        animation-timing-function: linear;
+        transform-origin: 50% 48%;
+        opacity: 0.7;
+      }
+
+      .wave.wave-back {
+        top: 3%;
+        background: #a78bfa; /* Violet-400 */
+        animation-direction: reverse;
+        opacity: 0.5;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "recharts": "https://esm.sh/recharts@^3.6.0",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "xlsx": "https://esm.sh/xlsx@0.18.5",
+    "html2canvas": "https://esm.sh/html2canvas@^1.4.1",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "electron": "https://esm.sh/electron@^39.2.7",
+    "path": "https://esm.sh/path@^0.12.7",
+    "url": "https://esm.sh/url@^0.11.4",
+    "fs": "https://esm.sh/fs@^0.0.1-security"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

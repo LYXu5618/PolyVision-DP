@@ -1,0 +1,7 @@
+{
+  "name": "PolyVision-DP",
+  "description": "Real-time viscosity monitoring and gear pump control dashboard using Modbus RTU data acquisition.",
+  "requestFramePermissions": [
+    "serial"
+  ]
+}
